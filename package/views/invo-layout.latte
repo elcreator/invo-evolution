@@ -1,0 +1,86 @@
+{*
+   invo-layout.latte - the one layout of the site.
+
+   CMS pages (rendered by aPhalcon from their template's views/<alias>.latte)
+   and INVO's own screens (wrapped by invo-app.latte) both extend it, so the
+   Phalcon app and the pages around it share the navigation, the footer and
+   the chunks editors change in the manager.
+*}
+{var $portal = phalcon('portal')}
+{var $auth = $auth ?? $portal->auth()}
+{var $siteName = $portal->setting('site_name', 'INVO')}
+{var $appNav = $appNav ?? false}
+{var $bare = $bare ?? false}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{block title}{($longtitle ?? '') ?: ($pagetitle ?? 'INVO')}{/block} | {$siteName}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{($description ?? '') ?: 'INVO - online invoicing'}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Spectral:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{$portal->asset('css/invo.css')}">
+    <link rel="stylesheet" href="{$portal->asset('css/portal.css')}">
+</head>
+<body>
+{if !$bare}
+    {var $announcement = $portal->chunk('invoAnnouncement')}
+    <div n:if="trim(strip_tags($announcement)) !== ''" class="announce">{$announcement|noescape}</div>
+    <div class="app-nav">
+        <div class="app-nav__left">
+            <a class="brand" href="{$portal->home()}">
+                <span class="brand__mark">{mb_strtolower(mb_substr($siteName, 0, 1))}</span><span class="brand__name">{$siteName}</span>
+            </a>
+            <nav class="nav-links">
+                {if $appNav}
+                    <a href="{$portal->app('invoices/index')}" n:class="$controller === 'invoices' && $action !== 'profile' ? active">Invoices</a>
+                    <a href="{$portal->app('companies/index')}" n:class="$controller === 'companies' ? active">Companies</a>
+                    <a href="{$portal->app('products/index')}" n:class="in_array($controller, ['products', 'producttypes'], true) ? active">Products</a>
+                    <a href="{$portal->app('invoices/profile')}" n:class="$action === 'profile' ? active">Profile</a>
+                    {var $docs = $portal->byAlias('docs', 0)}
+                    <a n:if="$docs" href="{$portal->url($docs['id'])}">Docs</a>
+                {else}
+                    {foreach $portal->menu((int) ($id ?? 0)) as $item}
+                        <a href="{$item['url']}" n:class="$item['active'] ? active">{$item['title']}</a>
+                    {/foreach}
+                {/if}
+            </nav>
+        </div>
+        <div class="app-nav__right">
+            {if $auth}
+                <a n:if="!$appNav" class="nav-logout" href="{$portal->app('invoices/index')}">Open the app</a>
+                <a class="nav-logout" href="{$portal->app('session/end')}">Log out</a>
+                <span class="avatar" title="{$auth['name'] ?? ''}">{$portal->initials($auth)}</span>
+            {else}
+                <a class="nav-cta" href="{$portal->app('session/index')}">Log in / Sign up</a>
+            {/if}
+        </div>
+    </div>
+    {var $flash = $portal->flash()}
+    <div n:if="$flash !== ''" class="flash-wrap">{$flash|noescape}</div>
+{/if}
+
+{block content}{/block}
+
+{if !$bare}
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__about">{$portal->chunk('invoFooter')|noescape}</div>
+            {var $legal = $portal->byAlias('legal', 0)}
+            <nav n:if="$legal" class="site-footer__links">
+                <div class="eyebrow">{$legal['menutitle'] ?: $legal['pagetitle']}</div>
+                <a n:foreach="$portal->children((int) $legal['id']) as $page" href="{$page['url']}">{$page['title']}</a>
+            </nav>
+            <nav class="site-footer__links">
+                <div class="eyebrow">Site</div>
+                <a n:foreach="$portal->menu() as $item" href="{$item['url']}">{$item['title']}</a>
+            </nav>
+        </div>
+        <div class="app-footer">&copy; {date('Y')} {$siteName} - the app is Phalcon, the pages are Evolution CMS</div>
+    </footer>
+{/if}
+<script src="{$portal->asset('js/utils.js')}"></script>
+</body>
+</html>

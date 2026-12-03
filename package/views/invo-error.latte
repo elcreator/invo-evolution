@@ -1,0 +1,11 @@
+{* The site's error page (error_page setting): INVO's 404 screen with the text editors give it. *}
+{extends 'invo-layout.latte'}
+{block content}
+{var $portal = phalcon('portal')}
+<div class="container"><div class="error-page">
+    <div class="code">Error 404</div>
+    <h1>{$longtitle ?: $pagetitle}</h1>
+    <div class="prose">{$content|evo}</div>
+    <a class="btn btn-primary" href="{$portal->home()}">Back home</a>
+</div></div>
+{/block}

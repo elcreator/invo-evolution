@@ -1,0 +1,10 @@
+{* A pricing plan opened on its own: the page layout, with the plan's price in the title. *}
+{extends 'invo-page.latte'}
+{block content}
+<div class="container" style="max-width:760px;">
+    <div class="eyebrow" style="margin-bottom:14px;">Plan</div>
+    <h1 class="page-title">{$pagetitle} <span class="plan__price-inline">{$planPrice ?? ''}{$planPeriod ?? ''}</span></h1>
+    <p n:if="$introtext" class="docs__lead">{$introtext}</p>
+    <div class="card prose">{$content|evo}</div>
+</div>
+{/block}

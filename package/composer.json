@@ -1,0 +1,25 @@
+{
+  "name": "evo-demo/phalcon-invo",
+  "description": "The Phalcon INVO sample app inside Evolution CMS: the app keeps its MVC, the CMS manages its landing, docs and legal pages",
+  "type": "evolutioncms-plugin",
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "php": "^8.4",
+    "ext-phalcon": "^5.0",
+    "elcreator/aphalcon": "^0.2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "EvoDemo\\Invo\\": "src/",
+      "Invo\\": "invo/src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "EvoDemo\\Invo\\InvoServiceProvider"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{* Terms, privacy and the like: a long text with its table of contents and the date it was last edited. *}
+{extends 'invo-layout.latte'}
+{block content}
+{var $portal = phalcon('portal')}
+{var $toc = $portal->toc($content)}
+<div class="container legal">
+    <div class="legal__head">
+        <div class="eyebrow">Legal</div>
+        <h1 class="page-title">{$longtitle ?: $pagetitle}</h1>
+        <div class="legal__meta">Last updated {date('F j, Y', (int) (($editedon ?? 0) ?: ($createdon ?? time())))}</div>
+    </div>
+    <div class="legal__grid">
+        <nav class="legal__toc card" n:if="$toc['items']">
+            <div class="eyebrow">Contents</div>
+            <ol>
+                <li n:foreach="$toc['items'] as $item" class="lvl-{$item['level']}"><a href="#{$item['id']}">{$item['title']}</a></li>
+            </ol>
+        </nav>
+        <article class="card prose">{$toc['html']|noescape}</article>
+    </div>
+</div>
+{/block}

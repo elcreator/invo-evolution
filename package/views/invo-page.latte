@@ -1,0 +1,9 @@
+{* A plain content page (About, a feature card opened on its own). *}
+{extends 'invo-layout.latte'}
+{block content}
+<div class="container" style="max-width:760px;">
+    <div class="eyebrow" style="margin-bottom:14px;">{$menutitle ?: $pagetitle}</div>
+    <h1 class="page-title">{$longtitle ?: $pagetitle}</h1>
+    <div class="card prose">{$content|evo}</div>
+</div>
+{/block}

@@ -1,0 +1,58 @@
+# Evolution CMS 3.6 + aPhalcon + Phalcon INVO, served by nginx with the CMS
+# outside the web root.
+#
+#   docker compose up -d --build        then open http://localhost:8300/
+#   docker compose logs -f site         to follow the first install
+#
+# Manager: http://localhost:8300/manager/ (admin / see ADMIN_PASSWORD below).
+# These are published demo credentials: never expose this stack as it is.
+name: evo-invo-demo
+
+services:
+  site:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: evo-invo-demo:3.6
+    container_name: evo-invo-demo
+    ports:
+      - "${PORT:-8300}:80"
+    environment:
+      EVO_REF: ${EVO_REF:-3.6.x}
+      DB_TYPE: mysql
+      DB_HOST: db
+      DB_NAME: evo
+      DB_USER: evo
+      DB_PASSWORD: evo-demo-secret
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Invo-Demo-2026}
+      ADMIN_EMAIL: admin@example.com
+      SITE_DOMAIN: localhost
+      SITE_HOSTNAMES: localhost:${PORT:-8300}
+      TLS: "0"
+    volumes:
+      - site:/var/www/invo
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    container_name: evo-invo-demo-db
+    environment:
+      MYSQL_DATABASE: evo
+      MYSQL_USER: evo
+      MYSQL_PASSWORD: evo-demo-secret
+      MYSQL_ROOT_PASSWORD: evo-demo-root
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uevo", "-pevo-demo-secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  site:
+  db:

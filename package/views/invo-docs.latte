@@ -1,0 +1,61 @@
+{*
+   Documentation: the section's page tree on the left, the page in the middle,
+   "On this page" built from its <h2>/<h3> headings on the right, and
+   previous/next in reading order. Adding a page in the manager's resource
+   tree is all it takes to extend the docs.
+*}
+{extends 'invo-layout.latte'}
+
+{define docsTree, $items, $current}
+    <ul>
+        <li n:foreach="$items as $item">
+            <a href="{$item['url']}" n:class="(int) $item['id'] === $current ? active">{$item['title']}</a>
+            {if $item['children']}{include docsTree, $item['children'], $current}{/if}
+        </li>
+    </ul>
+{/define}
+
+{block content}
+{var $portal = phalcon('portal')}
+{var $current = (int) $id}
+{var $root = $portal->section($current)}
+{var $rootDoc = $portal->document($root)}
+{var $toc = $portal->toc($content)}
+{var $pager = $portal->neighbours($root, $current)}
+<div class="docs">
+    <aside class="docs__nav">
+        <a n:if="$rootDoc" n:class="docs__home, $root === $current ? active" href="{$portal->url($root)}">{$rootDoc['menutitle'] ?: $rootDoc['pagetitle']}</a>
+        {include docsTree, $portal->tree($root), $current}
+    </aside>
+    <article class="docs__body">
+        <div class="breadcrumb">
+            {foreach $portal->crumbs($current) as $crumb}<a href="{$crumb['url']}">{$crumb['title']}</a> / {/foreach}<span class="here">{$menutitle ?: $pagetitle}</span>
+        </div>
+        <h1 class="page-title">{$longtitle ?: $pagetitle}</h1>
+        <p n:if="$description" class="docs__lead">{$description}</p>
+        <div class="prose">{$toc['html']|noescape}</div>
+
+        {if $current === $root}
+            <div class="docs__cards">
+                <a n:foreach="$portal->children($current, true) as $section" class="docs__card" href="{$section['url']}">
+                    <strong>{$section['title']}</strong>
+                    <span>{$section['introtext'] ?: $section['description']}</span>
+                </a>
+            </div>
+        {/if}
+
+        <nav class="docs__pager">
+            <a n:if="$pager['prev']" class="docs__prev" href="{$pager['prev']['url']}"><small>Previous</small>{$pager['prev']['title']}</a>
+            <a n:if="$pager['next']" class="docs__next" href="{$pager['next']['url']}"><small>Next</small>{$pager['next']['title']}</a>
+        </nav>
+    </article>
+    <aside class="docs__toc">
+        {if $toc['items']}
+            <div class="eyebrow">On this page</div>
+            <ul>
+                <li n:foreach="$toc['items'] as $item" class="lvl-{$item['level']}"><a href="#{$item['id']}">{$item['title']}</a></li>
+            </ul>
+        {/if}
+    </aside>
+</div>
+{/block}

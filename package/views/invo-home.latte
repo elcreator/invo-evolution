@@ -1,0 +1,23 @@
+{* The landing page. Hero texts are template variables, the feature cards are the page's children. *}
+{extends 'invo-layout.latte'}
+{block content}
+{var $portal = phalcon('portal')}
+<div class="hero">
+    <div>
+        <div n:if="$heroEyebrow ?? ''" class="eyebrow" style="color:var(--green);margin-bottom:18px;">{$heroEyebrow}</div>
+        <h1>{$longtitle ?: $pagetitle}</h1>
+        <div class="hero__text">{$content|evo}</div>
+        <div class="actions">
+            <a class="btn btn-primary" href="{($heroCtaLink ?? '') ?: $portal->app('register')}">{($heroCtaText ?? '') ?: 'Try it for free'}</a>
+            <a class="hero__login" href="{$portal->app('session/index')}">Log in →</a>
+        </div>
+    </div>
+    <div class="hero__art"><img src="{$portal->media($heroImage ?? '', $portal->asset('img/falcon.svg'))}" width="190" height="190" alt=""></div>
+</div>
+<div class="features">
+    <div n:foreach="$portal->children((int) $id) as $feature" class="feature">
+        <h3>{$feature['pagetitle']}</h3>
+        <p>{$feature['introtext']}</p>
+    </div>
+</div>
+{/block}

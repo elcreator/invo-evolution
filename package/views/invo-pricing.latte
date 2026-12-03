@@ -1,0 +1,24 @@
+{* A landing with plans: each plan is a child document with the planPrice / planPeriod / planCta / planFeatured TVs. *}
+{extends 'invo-layout.latte'}
+{block content}
+{var $portal = phalcon('portal')}
+<div class="container pricing">
+    <div class="pricing__head">
+        <div class="eyebrow">{$menutitle ?: $pagetitle}</div>
+        <h1 class="page-title">{$longtitle ?: $pagetitle}</h1>
+        <div class="prose pricing__intro">{$content|evo}</div>
+    </div>
+    <div class="plans">
+        {foreach $portal->childrenWithTvs((int) $id) as $plan}
+            {var $featured = ($plan['planFeatured'] ?? '') !== ''}
+            <div n:class="plan, $featured ? plan--featured">
+                <div class="plan__name"><a href="{$plan['url']}">{$plan['pagetitle']}</a></div>
+                <div class="plan__price">{$plan['planPrice'] ?? ''}<span>{$plan['planPeriod'] ?? ''}</span></div>
+                <p class="plan__lead">{$plan['introtext']}</p>
+                <div class="plan__features">{$plan['content']|evo}</div>
+                <a n:class="btn, $featured ? btn-primary : btn-secondary" href="{$portal->app('register')}">{($plan['planCta'] ?? '') ?: 'Get started'}</a>
+            </div>
+        {/foreach}
+    </div>
+</div>
+{/block}
