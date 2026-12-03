@@ -20,6 +20,12 @@ how Evolution CMS gives you that without the app changing a line:
   (`php artisan site:link`), behind nginx running Evolution's own `ng.inx`
   with its "outside the web root" lines.
 
+## See it in action
+
+[![One site, two apps: CMS pages and the INVO app in one layout](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/01-one-site-two-apps.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/01-one-site-two-apps.mp4)
+
+More: [all 13 demo clips](https://github.com/elcreator/videoassets/blob/main/invo-evolution/README.md)
+
 ## Quick start (Docker)
 
 ```bash
@@ -77,6 +83,8 @@ Run it again at any time: every step is idempotent. Pages, chunks, views and
 configs that editors have changed are kept unless you pass `FORCE=1`. The
 variables are documented at the top of the script.
 
+[![Outside the web root: links in public_html, nginx root, core/ answers 404](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/13-outside-the-web-root.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/13-outside-the-web-root.mp4)
+
 ## What is where
 
 | What you see | Rendered by | Edited in |
@@ -109,6 +117,12 @@ The CMS side gives editors these page types:
   validates it and INVO's `Contact` model stores it. Errors and the thank-you
   message come back to the page as flash messages.
 
+[![Pricing plans are child documents with TVs](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/02-pricing-plans-tvs.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/02-pricing-plans-tvs.mp4)
+
+[![Docs: page tree, table of contents, reading order](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/03-docs-tree-toc.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/03-docs-tree-toc.mp4)
+
+[![A new docs page needs no code](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/04-new-docs-page.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/04-new-docs-page.mp4)
+
 ## How the app is plugged in
 
 `package/` is a regular Evolution CMS package. INVO's sources are copied in
@@ -140,11 +154,25 @@ at install time and are not part of this repository:
   `[[snippets]]`, `[(settings)]` and `[*fields*]` of the page. The templates
   themselves stay Latte.
 
+[![One session for the CMS pages and the app](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/06-shared-session.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/06-shared-session.mp4)
+
+[![INVO's own CRUD, unchanged](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/07-invo-companies-crud.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/07-invo-companies-crud.mp4)
+
+[![Replaced INVO screens redirect; unknown paths get the CMS 404](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/12-redirects-and-404.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/12-redirects-and-404.mp4)
+
 ## Tests
 
 ```bash
 docker run --rm --entrypoint sh -v "$PWD":/w -w /w evo-invo-demo:3.6 -c "composer install -q && vendor/bin/phpunit"
 ```
+
+## Demo clips
+
+- [Legal pages: contents and last-updated date](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/05-legal-pages.mp4)
+- [Contact form: CMS text, INVO handling, manager dashboard](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/08-contact-form.mp4)
+- [The announcement bar is a chunk](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/09-announcement-chunk.mp4)
+- [The landing hero's template variables](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/10-landing-hero-tvs.mp4)
+- [Templates are Latte files edited in the manager](https://raw.githubusercontent.com/elcreator/videoassets/main/invo-evolution/11-templates-in-files.mp4)
 
 ## Licenses
 
