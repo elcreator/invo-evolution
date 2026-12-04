@@ -43,6 +43,13 @@ docker compose logs -f site      # the first start installs everything (a few mi
 Set `PORT` and `ADMIN_PASSWORD` in the environment to change those. These are
 published demo credentials: do not expose the stack as it is.
 
+On Windows, if the build stops with `additional privileges requested: pass
+"--allow=fs.read=docker\\Dockerfile"`, the shell's working directory has a lowercase
+drive letter (`c:\…`, as some editors open terminals). This is a Docker Buildx bug: its
+file-access check compares paths case-sensitively. Run the command from the same folder
+spelled `C:\…` (`cd /d C:\path\to\invo-evolution` in cmd), or set
+`BUILDX_BAKE_ENTITLEMENTS_FS=0` for that one command.
+
 ## On a server
 
 `install.sh` does the whole job on a Debian or Ubuntu host. Run it as root. The

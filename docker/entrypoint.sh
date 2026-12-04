@@ -4,12 +4,17 @@ set -euo pipefail
 
 if [ "${DB_TYPE:-mysql}" = mysql ]; then
     echo "Waiting for MySQL at ${DB_HOST:-127.0.0.1}..."
+    db_up=0
     for _ in $(seq 1 60); do
-        if mysqladmin ping -h"${DB_HOST:-127.0.0.1}" -u"${DB_USER:-evo}" -p"${DB_PASSWORD:-}" --silent 2>/dev/null; then
+        # MariaDB's client verifies the server certificate by default; MySQL's is self-signed.
+        if mysqladmin ping -h"${DB_HOST:-127.0.0.1}" -u"${DB_USER:-evo}" -p"${DB_PASSWORD:-}" \
+                --skip-ssl-verify-server-cert --silent 2>/dev/null; then
+            db_up=1
             break
         fi
         sleep 2
     done
+    [ "$db_up" = 1 ] || echo "MySQL at ${DB_HOST:-127.0.0.1} did not answer in 120 s, starting anyway." >&2
 fi
 
 if [ ! -f "$SITE_ROOT/.demo-installed" ] || [ "${REINSTALL_DEMO:-0}" = 1 ]; then
